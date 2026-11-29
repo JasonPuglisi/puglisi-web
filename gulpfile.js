@@ -1,16 +1,15 @@
 import gulp from 'gulp';
 import autoprefixer from 'gulp-autoprefixer';
 import browserSync from 'browser-sync';
-import htmlmin from 'gulp-htmlmin';
+import htmlmin from 'gulp-html-minifier-terser';
 import gulpSass from 'gulp-sass';
 import * as sass from 'sass';
-import sourcemaps from 'gulp-sourcemaps';
 
 let browserSyncInstance = browserSync.create();
 let sassInstance = gulpSass(sass);
 
-gulp.task('build-html', function (done) {
-  gulp.src('source/html/*.html')
+gulp.task('build-html', function () {
+  return gulp.src('source/html/*.html')
     .pipe(htmlmin({
       collapseBooleanAttributes: true,
       collapseWhitespace: true,
@@ -30,21 +29,15 @@ gulp.task('build-html', function (done) {
       useShortDoctype: true
     }))
     .pipe(gulp.dest('public'));
-
-  done();
 });
 
-gulp.task('build-css', function (done) {
-  gulp.src('source/scss/*.scss')
-    .pipe(sourcemaps.init())
+gulp.task('build-css', function () {
+  return gulp.src('source/scss/*.scss', { sourcemaps: true })
     .pipe(sassInstance({
       outputStyle: 'compressed'
     }).on('error', sassInstance.logError))
     .pipe(autoprefixer())
-    .pipe(sourcemaps.write('./sourcemaps'))
-    .pipe(gulp.dest('public/assets/stylesheets'));
-
-  done();
+    .pipe(gulp.dest('public/assets/stylesheets', { sourcemaps: './sourcemaps' }));
 });
 
 gulp.task('sync-html', gulp.series('build-html', function (done) {
