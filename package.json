@@ -15,7 +15,8 @@
   "repository": "github:JasonPuglisi/puglisi-web",
   "author": "Jason Puglisi <jason@pugli.si> (https://pugli.si)",
   "scripts": {
-    "test": "scripts/build_and_test.sh"
+    "build": "gulp build",
+    "dev": "gulp"
   },
   "private": true,
   "devDependencies": {

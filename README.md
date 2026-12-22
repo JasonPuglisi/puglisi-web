@@ -2,18 +2,17 @@
 
 [![Deploy to GitHub Pages](https://github.com/JasonPuglisi/puglisi-web/actions/workflows/deploy-pages.yml/badge.svg?branch=main)](https://github.com/JasonPuglisi/puglisi-web/actions/workflows/deploy-pages.yml)
 
-Jason Puglisi's personal website.
+Jason Puglisi's personal website, at [pugli.si](https://pugli.si).
 
 ## Usage
 
-Ensure you have recent versions of [Node.js](https://nodejs.org/en/) and
-[npm](https://www.npmjs.com/) installed.
+You'll need a recent version of [Node.js](https://nodejs.org/en/) and
+[Yarn 1](https://classic.yarnpkg.com/en/docs/install).
 
-Run `npm i -g yarn` to install [yarn](https://yarnpkg.com/en/). Next, run
-`yarn global add gulp-cli` and `yarn` to install the dependencies. Finally, run
-`gulp build` to build the static files.
+```bash
+yarn        # install
+yarn dev    # serve locally and reload on changes
+yarn build  # build the site into public/
+```
 
-For development and browser live-reloading, run `gulp`.
-
-Your web server should serve static files from the [`public`](public)
-directory.
+Merging to `main` deploys the site to GitHub Pages.
