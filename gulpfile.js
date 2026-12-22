@@ -7,6 +7,7 @@ import * as sass from 'sass';
 
 let browserSyncInstance = browserSync.create();
 let sassInstance = gulpSass(sass);
+let watching = false;
 
 gulp.task('build-html', function () {
   return gulp.src('source/html/*.html')
@@ -32,10 +33,18 @@ gulp.task('build-html', function () {
 });
 
 gulp.task('build-css', function () {
+  let compile = sassInstance({
+    outputStyle: 'compressed'
+  });
+
+  // Log Sass errors only while watching, so a bad save doesn't stop the dev
+  // server. In a plain build they have to fail it, or CI deploys the result.
+  if (watching) {
+    compile.on('error', sassInstance.logError);
+  }
+
   return gulp.src('source/scss/*.scss', { sourcemaps: true })
-    .pipe(sassInstance({
-      outputStyle: 'compressed'
-    }).on('error', sassInstance.logError))
+    .pipe(compile)
     .pipe(autoprefixer())
     .pipe(gulp.dest('public/assets/stylesheets', { sourcemaps: './sourcemaps' }));
 });
@@ -53,6 +62,8 @@ gulp.task('sync-css', gulp.series('build-css', function (done) {
 }));
 
 gulp.task('watch', function (done) {
+  watching = true;
+
   browserSyncInstance.init({
     server: {
       baseDir: 'public'
