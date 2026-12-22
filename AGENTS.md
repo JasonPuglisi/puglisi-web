@@ -9,4 +9,6 @@ Jason Puglisi's personal website: static HTML and SCSS in `source/`, built by gu
   the images, favicon and `.txt` and `.xml` files are edited there directly. A new top-level file in `public/` needs an
   exception in `.gitignore`, or it won't be deployed.
 - The words on the site are Jason's. Don't rewrite them as part of another change.
-- Actions are pinned to full commit SHAs with a version comment, which Dependabot updates.
+- Actions are pinned to full commit SHAs with a version comment.
+- Dependabot's patch and minor updates merge themselves once a month, and security fixes right away. Those merges don't
+  deploy: the next one by a person or an agent does. New major versions are taken by hand during maintenance.
