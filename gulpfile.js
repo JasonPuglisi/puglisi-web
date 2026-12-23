@@ -34,7 +34,7 @@ gulp.task('build-html', function () {
 
 gulp.task('build-css', function () {
   let compile = sassInstance({
-    outputStyle: 'compressed'
+    style: 'compressed'
   });
 
   // Log Sass errors only while watching, so a bad save doesn't stop the dev
