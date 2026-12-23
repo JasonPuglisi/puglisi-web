@@ -2,8 +2,8 @@
 
 Jason Puglisi's personal website: static HTML and SCSS in `source/`, built by gulp into `public/`.
 
-- `yarn build` is the only check. It has to exit non-zero on any error, because CI deploys whatever it produces.
-  `yarn dev` serves the site and rebuilds on save.
+- `npm run build` is the only check. It has to exit non-zero on any error, because CI deploys whatever it produces.
+  `npm run dev` serves the site and rebuilds on save.
 - **Merging to `main` deploys to GitHub Pages.** There is no staging, so look at the built pages first.
 - `public/` mixes build output with source files. The HTML and `assets/stylesheets/` are generated and ignored by git;
   the images, favicon and `.txt` and `.xml` files are edited there directly. A new top-level file in `public/` needs an
