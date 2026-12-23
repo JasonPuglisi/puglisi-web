@@ -155,8 +155,6 @@ section div.photos div.photos.secondary a:not(:last-of-type), section div.photos
   padding-right: 2vw;
 }
 section div.photos img {
-  height: auto;
-  width: auto;
   max-height: 40vh;
   max-width: 100vw;
   padding-left: 0;
@@ -168,20 +166,20 @@ body {
   font-weight: 700;
 }
 
-h1 {
+.splash h1 {
   padding-bottom: 0.8em;
 }
-h1 svg {
+.splash h1 svg {
   stroke-width: 4px;
   width: 80vw;
 }
 
-h2 {
+.splash h2 {
   font-size: 1em;
   text-transform: lowercase;
 }
 
-h3 svg {
+h3 svg, .section-title svg {
   max-height: 10vh;
   max-width: 90vw;
 }
@@ -229,14 +227,14 @@ svg {
   section div.photos img {
     padding-left: 2vh;
   }
-  h1 svg {
+  .splash h1 svg {
     stroke-width: 2px;
     width: 70vw;
   }
-  h2 {
+  .splash h2 {
     font-size: 1.6em;
   }
-  h3 svg {
+  h3 svg, .section-title svg {
     max-height: 15vh;
     max-width: 85vw;
   }
@@ -249,10 +247,10 @@ svg {
   }
 }
 @media (min-width: 768px) {
-  h1 svg {
+  .splash h1 svg {
     width: 65vw;
   }
-  h2 {
+  .splash h2 {
     font-size: 1.8em;
   }
   p {
@@ -260,10 +258,10 @@ svg {
   }
 }
 @media (min-width: 992px) {
-  h1 svg {
+  .splash h1 svg {
     width: 50vw;
   }
-  h2 {
+  .splash h2 {
     font-size: 2em;
   }
   p {
