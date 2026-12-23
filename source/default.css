@@ -1,0 +1,277 @@
+/* http://meyerweb.com/eric/tools/css/reset/
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+body {
+  line-height: 1;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Universal styles */
+a, a:active, a:focus, a:visited, a:hover {
+  color: #9f9f9f;
+  text-decoration: none;
+}
+a.anchor, a:active.anchor, a:focus.anchor, a:visited.anchor, a:hover.anchor {
+  display: block;
+  position: relative;
+  top: -4vh;
+  visibility: hidden;
+}
+
+a:hover {
+  color: #7a7a7a;
+  cursor: pointer;
+}
+
+::selection {
+  background: #b9b9b9;
+}
+
+/* Layout styles */
+section {
+  background-repeat: repeat;
+  background-size: 5vw;
+  display: flex;
+  flex-direction: column;
+  min-height: 60vh;
+  overflow: hidden;
+  padding: 4vh 2vh;
+  width: calc(100vw - 4vh);
+}
+section:nth-child(odd) {
+  background-image: url("/assets/images/backgrounds/dot-light.png");
+  color: #1c1c1c;
+}
+section:nth-child(odd).glass {
+  background-image: url("/assets/images/backgrounds/triangle-light.png");
+}
+section:nth-child(odd) svg {
+  stroke: #1c1c1c;
+}
+section:nth-child(even) {
+  background-image: url("/assets/images/backgrounds/dot-dark.png");
+  color: #fcf8ec;
+}
+section:nth-child(even).glass {
+  background-image: url("/assets/images/backgrounds/triangle-dark.png");
+}
+section:nth-child(even) svg {
+  stroke: #fcf8ec;
+}
+section:nth-child(even) a, section:nth-child(even) a:active, section:nth-child(even) a:focus, section:nth-child(even) a:visited, section:nth-child(even) a:hover {
+  color: #bdbdbd;
+  display: inline;
+  padding-bottom: 0;
+}
+section:nth-child(even) a:hover {
+  color: #9f9f9f;
+  cursor: pointer;
+}
+section:nth-child(even) ::selection {
+  background: #d7d7d7;
+}
+section.splash {
+  justify-content: flex-end;
+  min-height: 48vh;
+  padding: 25vh 8vw;
+  width: 84vw;
+}
+section.showcase p:first-of-type {
+  font-size: 1.5em;
+  text-transform: lowercase;
+}
+section.showcase p:not(:first-of-type) {
+  font-size: 1em;
+}
+section div.photos {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  margin-left: -2vh;
+  padding-left: 0;
+  padding-top: 2em;
+  width: calc(100vw + 2vh);
+}
+section div.photos div.photos.secondary {
+  display: flex;
+  flex-direction: row;
+  padding-bottom: 2vw;
+  padding-left: 0;
+  padding-top: 0;
+}
+section div.photos div.photos.secondary a, section div.photos div.photos.secondary img {
+  max-height: 12vh;
+  max-width: calc(32vw + 0.6666666667vh);
+  padding-left: 0;
+}
+section div.photos div.photos.secondary a:not(:last-of-type), section div.photos div.photos.secondary img:not(:last-of-type) {
+  padding-bottom: 0;
+  padding-right: 2vw;
+}
+section div.photos img {
+  height: auto;
+  width: auto;
+  max-height: 40vh;
+  max-width: 100vw;
+  padding-left: 0;
+}
+
+/* Typography styles */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-weight: 700;
+}
+
+h1 {
+  padding-bottom: 0.8em;
+}
+h1 svg {
+  stroke-width: 4px;
+  width: 80vw;
+}
+
+h2 {
+  font-size: 1em;
+  text-transform: lowercase;
+}
+
+h3 svg {
+  max-height: 10vh;
+  max-width: 90vw;
+}
+
+p {
+  font-size: 1.5em;
+  line-height: 1.1em;
+  padding-left: 2.5vw;
+  padding-top: 0.8em;
+  width: 82vw;
+}
+p:first-of-type {
+  padding-top: 1.5em;
+}
+
+svg {
+  fill-opacity: 0;
+  overflow: visible;
+  stroke-width: 2px;
+}
+
+/* Media queries */
+/* Based off Bootstrap breakpoints */
+@media (min-width: 576px) {
+  section {
+    background-size: 2vw;
+    min-height: 90vh;
+  }
+  section div.photos {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    margin-left: 0;
+    padding-left: 2.5vw;
+    padding-top: 2.5vw;
+    width: auto;
+  }
+  section div.photos div.photos.secondary {
+    flex-direction: column;
+    padding-bottom: 2vw;
+  }
+  section div.photos div.photos.secondary a:not(:last-of-type), section div.photos div.photos.secondary img:not(:last-of-type) {
+    padding-bottom: 2vh;
+    padding-right: 0;
+  }
+  section div.photos img {
+    padding-left: 2vh;
+  }
+  h1 svg {
+    stroke-width: 2px;
+    width: 70vw;
+  }
+  h2 {
+    font-size: 1.6em;
+  }
+  h3 svg {
+    max-height: 15vh;
+    max-width: 85vw;
+  }
+  p {
+    font-size: 1.6em;
+    width: 65vw;
+  }
+  svg {
+    stroke-width: 1px;
+  }
+}
+@media (min-width: 768px) {
+  h1 svg {
+    width: 65vw;
+  }
+  h2 {
+    font-size: 1.8em;
+  }
+  p {
+    width: 45vw;
+  }
+}
+@media (min-width: 992px) {
+  h1 svg {
+    width: 50vw;
+  }
+  h2 {
+    font-size: 2em;
+  }
+  p {
+    font-size: 1.9em;
+  }
+}
+@media (min-width: 1200px) {
+  p {
+    font-size: 2.2em;
+  }
+}
