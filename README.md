@@ -6,13 +6,12 @@ Jason Puglisi's personal website, at [pugli.si](https://pugli.si).
 
 ## Usage
 
-You'll need a recent version of [Node.js](https://nodejs.org/en/) and
-[Yarn 1](https://classic.yarnpkg.com/en/docs/install).
+Use [Node.js](https://nodejs.org/en/) 26 with its bundled npm.
 
 ```bash
-yarn        # install
-yarn dev    # serve locally and reload on changes
-yarn build  # build the site into public/
+npm ci         # install
+npm run dev    # serve locally and reload on changes
+npm run build  # build the site into public/
 ```
 
 Merging to `main` deploys the site to GitHub Pages.
